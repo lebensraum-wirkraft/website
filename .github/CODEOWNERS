@@ -1,0 +1,4 @@
+# Wer bei jedem Vorschlag (Pull Request) automatisch zur Prüfung eingetragen wird.
+# Die Prüfer bekommen eine Benachrichtigung per Mail.
+# Pilotphase: Alex prüft alle Vorschläge. Vorschläge von Alex gibt Martina frei.
+*   @alexbergen83-maker
