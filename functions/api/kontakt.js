@@ -9,12 +9,11 @@ const anliegen = {
   frage: 'Allgemeine Frage',
 };
 
-function antwort(status, daten, diagnose) {
+function antwort(status, daten) {
   return Response.json(daten, {
     status,
     headers: {
       'Cache-Control': 'no-store',
-      ...(diagnose ? { 'Server-Timing': diagnose } : {}),
       'X-Robots-Tag': 'noindex, nofollow, noarchive',
     },
   });
@@ -85,24 +84,21 @@ export async function onRequestPost({ request, env }) {
   }
   if (!token || token.length > 2048) return antwort(403, { code: 'spam' });
 
-  let phase = 'turnstile';
+  const mailToken = env.CF_EMAIL_TOKEN.trim();
+  if (!/^[A-Za-z0-9_-]+$/.test(mailToken)) return antwort(503, { code: 'nichtVerfuegbar' });
+
   try {
     const pruefung = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!pruefung.ok) return antwort(502, { code: 'fehler' }, 'turnstile-' + pruefung.status);
+    if (!pruefung.ok) return antwort(502, { code: 'fehler' });
     const check = await pruefung.json();
     if (!check.success || check.hostname !== env.CONTACT_HOSTNAME || check.action !== aktion) {
       return antwort(403, { code: 'spam' });
     }
 
-    phase = 'mail';
-    const mailToken = env.CF_EMAIL_TOKEN.trim();
-    if (!/^[A-Za-z0-9_-]+$/.test(mailToken)) {
-      return antwort(502, { code: 'fehler' }, 'mail-token-format');
-    }
     const mail = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${env.CF_EMAIL_ACCOUNT_ID}/email/sending/send`,
       {
@@ -121,18 +117,14 @@ export async function onRequestPost({ request, env }) {
         signal: AbortSignal.timeout(12000),
       },
     );
-    phase = 'mail-response';
-    const { success, result, errors } = await mail.json().catch(() => ({}));
-    if (!mail.ok) {
-      const errorCode = Number.isSafeInteger(errors?.[0]?.code) ? errors[0].code : 0;
-      return antwort(502, { code: 'fehler' }, 'mail-' + mail.status + '-' + errorCode);
-    }
+    if (!mail.ok) return antwort(502, { code: 'fehler' });
+    const { success, result } = await mail.json();
     if (success !== true || !(result?.delivered?.includes(empfaenger) ||
         result?.queued?.includes(empfaenger))) {
-      return antwort(502, { code: 'fehler' }, 'mail-response');
+      return antwort(502, { code: 'fehler' });
     }
     return antwort(200, { code: 'gesendet' });
-  } catch (error) {
-    return antwort(502, { code: 'fehler' }, phase + '-' + (error?.name === 'TimeoutError' ? 'timeout' : /header|byte.?string|invalid character/i.test(error?.message || '') ? 'header-error' : /network|fetch|connection/i.test(error?.message || '') ? 'network-error' : 'error'));
+  } catch {
+    return antwort(502, { code: 'fehler' });
   }
 }
