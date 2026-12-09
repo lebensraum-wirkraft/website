@@ -4,10 +4,18 @@ Dieses Repository enthält die Website https://lebensraum-wirkraft.de des Verein
 
 ## Arbeitsweise
 
-- Arbeite immer auf einem eigenen Zweig und lege einen Pull Request an. **Nie direkt auf `main` schreiben, nie selbst mergen.** Das Übernehmen ist die Freigabe durch einen Menschen.
+- Arbeite immer auf einem eigenen Zweig und lege einen Pull Request an. **Nie direkt auf `main` schreiben. Nur mergen, wenn der Mensch es ausdrücklich verlangt**, nachdem er die Vorschau gesehen hat. Normalerweise übernimmt der Mensch selbst.
 - Ändere nur, was beauftragt ist. Keine ungefragten Umformulierungen, Umbauten oder „Verbesserungen“.
 - Beschreibe im Pull Request: was geändert wurde, welche Seiten betroffen sind, was in der Vorschau zu prüfen ist, was nicht geprüft wurde.
 - Persönliche Texte (Vorstellungen auf „Über uns“) wortgetreu aus der gelieferten Quelle übernehmen, nicht umschreiben.
+
+## Dokumentation (Pflicht)
+
+Projektwissen liegt nicht hier, sondern in der WECHANGE-Ablage der Gruppe (`03_ÖA Öffentlichkeitsarbeit/03_Internetseite/02_Projektwissen/`). Zentral ist `STATUS.md`: Ziele, Arbeitsstand, Fahrplan, Entscheidungen, offene Punkte, Rollen, Ablageorte. Sie wird nach jeder Arbeitssitzung aktualisiert, so kompakt wie möglich und so genau, dass eine frische KI in einem neuen Chat sofort weiterarbeiten kann. Jede veröffentlichte Änderung bekommt eine Zeile in `AENDERUNGSPROTOKOLL.md`.
+
+- Kannst du WECHANGE nicht selbst lesen (z. B. ChatGPT/Codex): Bitte den Menschen um den aktuellen Inhalt von `STATUS.md`, wenn du Kontext brauchst.
+- Gib am Ende jeder Aufgabe **fertig formulierte Zeilen** aus: für `AENDERUNGSPROTOKOLL.md` (Datum | wer | was | Link zum Pull Request) und, falls sich Stand, Entscheidungen oder offene Punkte geändert haben, für `STATUS.md`. Der Mensch trägt sie ein.
+- Keine Passwörter, Codes oder Schlüssel in Dateien, Pull Requests oder Doku.
 
 ## Technik
 

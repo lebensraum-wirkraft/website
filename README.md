@@ -9,12 +9,13 @@ Die Website besteht aus einfachen HTML-, CSS- und JavaScript-Dateien. Es gibt ke
 Website-Team: Alex, Martina, Maike.
 Texte, Fotos, Änderungswünsche und Projektwissen liegen in der WECHANGE-Ablage der Gruppe unter
 `03_ÖA Öffentlichkeitsarbeit/03_Internetseite`. Hier in GitHub liegt nur der Code der Website.
+**Zentraler Projektstand** (Ziele, Entscheidungen, offene Punkte, Rollen): `02_Projektwissen/STATUS.md` in dieser WECHANGE-Ablage. Ausführliche Anleitung mit allen Knöpfen: `02_Projektwissen/ANLEITUNG_Aenderung_vorschlagen_und_freigeben.md`.
 
 ## So kommt eine Änderung auf die Website
 
 1. **Vorschlag anlegen.** Datei öffnen (z. B. `projekt.html`), Stift-Symbol klicken, ändern, unten „Propose changes“ / „Create pull request“. Oder ChatGPT/Codex bzw. Claude beauftragen; sie legen den Vorschlag selbst an.
 2. **Vorschau ansehen.** Nach etwa einer Minute erscheint im Vorschlag eine Vorschau-Adresse (`…lebensraum-wirkraft.pages.dev`). Auf Handy und Computer prüfen.
-3. **Freigeben.** Eine zweite Person aus dem Website-Team prüft die Vorschau und klickt „Approve“, danach „Merge“. Wer etwas geändert hat, übernimmt es nicht selbst.
+3. **Übernehmen.** Wer die Aufgabe hat, prüft die Vorschau selbst und klickt „Merge pull request“. Eine zweite Person *kann* vorher drüberschauen (empfohlen bei neuen Seiten, Layout, Fotos von Personen oder Unsicherheit), muss aber nicht.
 4. **Live.** Nach etwa einer Minute ist die Änderung auf lebensraum-wirkraft.de.
 5. **Protokoll.** Eine Zeile in `AENDERUNGSPROTOKOLL` in WECHANGE: Datum, wer, was, Link zum Vorschlag.
 
@@ -22,7 +23,8 @@ Rückgängig machen: Im übernommenen Vorschlag auf „Revert“ klicken und die
 
 ## Wichtig
 
-- Nie direkt in `main` speichern, immer über einen Vorschlag.
+- Nie direkt in `main` speichern, immer über einen Vorschlag. GitHub erzwingt das (Regel „main schuetzen“); eine Pflicht-Freigabe durch eine zweite Person gibt es nicht.
+- Immer zuerst die Vorschau ansehen, dann übernehmen.
 - Impressum, Datenschutz und Beitrittserklärung nur mit Freigabe des Vorstands ändern.
 - Fotos nur mit Einwilligung der abgebildeten Personen, vorher verkleinern (unter ca. 300 KB).
 - Viele Texte gibt es auch in Leichter Sprache. Die vereinfachten Fassungen stehen in `assets/js/sprache.js`. Wer einen Text ändert, passt dort die Zuordnung mit an oder schreibt in den Vorschlag „Leichte Sprache folgt“.
