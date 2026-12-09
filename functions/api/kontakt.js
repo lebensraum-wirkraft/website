@@ -85,6 +85,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (!token || token.length > 2048) return antwort(403, { code: 'spam' });
 
+  let phase = 'turnstile';
   try {
     const pruefung = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
@@ -97,6 +98,7 @@ export async function onRequestPost({ request, env }) {
       return antwort(403, { code: 'spam' });
     }
 
+    phase = 'mail';
     const mail = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${env.CF_EMAIL_ACCOUNT_ID}/email/sending/send`,
       {
@@ -126,6 +128,6 @@ export async function onRequestPost({ request, env }) {
     }
     return antwort(200, { code: 'gesendet' });
   } catch (error) {
-    return antwort(502, { code: 'fehler' }, error?.name === 'TimeoutError' ? 'upstream-timeout' : 'upstream-error');
+    return antwort(502, { code: 'fehler' }, phase + '-' + (error?.name === 'TimeoutError' ? 'timeout' : error?.name === 'TypeError' ? 'type-error' : 'error'));
   }
 }
