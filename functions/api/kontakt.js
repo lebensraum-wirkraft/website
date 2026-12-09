@@ -99,12 +99,16 @@ export async function onRequestPost({ request, env }) {
     }
 
     phase = 'mail';
+    const mailToken = env.CF_EMAIL_TOKEN.trim();
+    if (!/^[A-Za-z0-9_-]+$/.test(mailToken)) {
+      return antwort(502, { code: 'fehler' }, 'mail-token-format');
+    }
     const mail = await fetch(
       `https://api.cloudflare.com/client/v4/accounts/${env.CF_EMAIL_ACCOUNT_ID}/email/sending/send`,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`,
+          Authorization: `Bearer ${mailToken}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -117,6 +121,7 @@ export async function onRequestPost({ request, env }) {
         signal: AbortSignal.timeout(12000),
       },
     );
+    phase = 'mail-response';
     const { success, result, errors } = await mail.json().catch(() => ({}));
     if (!mail.ok) {
       const errorCode = Number.isSafeInteger(errors?.[0]?.code) ? errors[0].code : 0;
@@ -128,6 +133,6 @@ export async function onRequestPost({ request, env }) {
     }
     return antwort(200, { code: 'gesendet' });
   } catch (error) {
-    return antwort(502, { code: 'fehler' }, phase + '-' + (error?.name === 'TimeoutError' ? 'timeout' : error?.name === 'TypeError' ? 'type-error' : 'error'));
+    return antwort(502, { code: 'fehler' }, phase + '-' + (error?.name === 'TimeoutError' ? 'timeout' : /header|byte.?string|invalid character/i.test(error?.message || '') ? 'header-error' : /network|fetch|connection/i.test(error?.message || '') ? 'network-error' : 'error'));
   }
 }
