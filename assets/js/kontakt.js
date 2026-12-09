@@ -51,7 +51,6 @@
         signal: AbortSignal.timeout(25000),
       });
       const { code } = await antwort.json();
-      if (!antwort.ok) console.warn('Kontaktformular:', antwort.status, antwort.headers.get('Server-Timing'));
       if (antwort.ok && code === 'gesendet') {
         // Preserve edits made while the request was in flight.
         if (Object.entries(daten).every(([name, wert]) => formular.elements[name].value === wert)) {
