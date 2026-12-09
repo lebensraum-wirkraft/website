@@ -9,11 +9,12 @@ const anliegen = {
   frage: 'Allgemeine Frage',
 };
 
-function antwort(status, daten) {
+function antwort(status, daten, diagnose) {
   return Response.json(daten, {
     status,
     headers: {
       'Cache-Control': 'no-store',
+      ...(diagnose ? { 'Server-Timing': diagnose } : {}),
       'X-Robots-Tag': 'noindex, nofollow, noarchive',
     },
   });
@@ -90,7 +91,7 @@ export async function onRequestPost({ request, env }) {
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!pruefung.ok) return antwort(502, { code: 'fehler' });
+    if (!pruefung.ok) return antwort(502, { code: 'fehler' }, 'turnstile-' + pruefung.status);
     const check = await pruefung.json();
     if (!check.success || check.hostname !== env.CONTACT_HOSTNAME || check.action !== aktion) {
       return antwort(403, { code: 'spam' });
@@ -114,14 +115,17 @@ export async function onRequestPost({ request, env }) {
         signal: AbortSignal.timeout(12000),
       },
     );
-    if (!mail.ok) return antwort(502, { code: 'fehler' });
-    const { success, result } = await mail.json();
+    const { success, result, errors } = await mail.json().catch(() => ({}));
+    if (!mail.ok) {
+      const errorCode = Number.isSafeInteger(errors?.[0]?.code) ? errors[0].code : 0;
+      return antwort(502, { code: 'fehler' }, 'mail-' + mail.status + '-' + errorCode);
+    }
     if (success !== true || !(result?.delivered?.includes(empfaenger) ||
         result?.queued?.includes(empfaenger))) {
-      return antwort(502, { code: 'fehler' });
+      return antwort(502, { code: 'fehler' }, 'mail-response');
     }
     return antwort(200, { code: 'gesendet' });
-  } catch {
-    return antwort(502, { code: 'fehler' });
+  } catch (error) {
+    return antwort(502, { code: 'fehler' }, error?.name === 'TimeoutError' ? 'upstream-timeout' : 'upstream-error');
   }
 }
