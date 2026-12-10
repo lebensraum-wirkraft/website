@@ -526,6 +526,7 @@ nav.haupt .cta a.btn[aria-current="page"] { color: var(--paper); border-bottom-c
 /* Seitenkopf der Unterseiten */
 .seitenkopf { padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) clamp(2rem, 1.5rem + 3vw, 3.5rem); }
 .seitenkopf h1 { max-width: 20ch; }
+.seitenkopf-voll h1 { max-width: none; }
 .seitenkopf .lead { max-width: 54ch; margin-top: var(--s2); }
 
 /* Brotkrumen */
@@ -884,10 +885,8 @@ html { scroll-padding-top: calc(var(--kopfhoehe, 10rem) + .5rem); scroll-padding
 /* Gezielte Layoutkorrekturen nach Alex, 24.11.2026. */
 .seitenkopf-kompakt { padding-bottom: var(--s2); }
 .einstieg-kompakt { padding-top: var(--s2); }
-section.block.mitmachen-einstieg { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
-.mitmachen-vision {
-  padding: clamp(1.25rem, 3.5vw, 3.5rem);
-  border-radius: var(--radius);
+section.block.mitmachen-einstieg {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
   background: var(--cremeweiss);
   color: var(--gruen);
 }
