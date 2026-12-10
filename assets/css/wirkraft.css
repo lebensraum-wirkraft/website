@@ -936,3 +936,8 @@ html { scroll-padding-top: calc(var(--kopfhoehe, 10rem) + .5rem); scroll-padding
 
 /* Webporträts im fertigen Querformat */
 .team-portraet{aspect-ratio:4/3}.team-portraet::before,.team-portraet::after{display:none}.team-portraet img{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;mask-image:none}
+
+/* Kontaktformular: dieselbe Anordnung im aktiven und inaktiven Zustand. */
+#kontakt-formular fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; display: grid; gap: var(--s3); }
+#form-meldung:empty { position: absolute; margin: 0; }
+#kontakt-spamschutz:empty { display: none; }

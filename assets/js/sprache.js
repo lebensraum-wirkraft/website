@@ -146,7 +146,7 @@
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   var node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement.closest('script, style, noscript, .sprachleiste')) continue;
+    if (node.parentElement.closest('script, style, noscript, .sprachleiste, [data-datenschutz-sprache]')) continue;
     var key = normal(node.nodeValue);
     if (Object.prototype.hasOwnProperty.call(texte, key)) {
       original.push({ node: node, text: node.nodeValue, leicht: node.nodeValue.match(/^\s*/)[0] + texte[key] + node.nodeValue.match(/\s*$/)[0] });
@@ -155,10 +155,14 @@
   var auswahl = document.querySelector('.sprachauswahl');
   var status = document.querySelector('.sprachstatus');
   var buttons = document.querySelectorAll('[data-sprache]');
+  var datenschutzFassungen = document.querySelectorAll('[data-datenschutz-sprache]');
   var modus = 'original';
   function setzen(wert, speichern) {
     modus = wert === 'leicht' ? 'leicht' : 'original';
     original.forEach(function (item) { item.node.nodeValue = modus === 'leicht' ? item.leicht : item.text; });
+    datenschutzFassungen.forEach(function (fassung) {
+      fassung.hidden = fassung.dataset.datenschutzSprache !== modus;
+    });
     document.documentElement.dataset.sprache = modus;
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.sprache === modus)); });
     var aktiv = auswahl && auswahl.querySelector('.sprachauswahl-aktiv');
