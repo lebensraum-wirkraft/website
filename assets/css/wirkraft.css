@@ -245,6 +245,8 @@ section.block > .wrap > * + .stapel { margin-top: var(--s5); }
 .btn-primaer:hover { background: var(--gruen-hover); color: var(--weiss); }
 .btn-zweit { background: var(--gold); color: var(--anthrazit); border-color: var(--gold); }
 .btn-zweit:hover { background: var(--gold-hover); color: var(--anthrazit); border-color: var(--gold-hover); }
+.btn-creme { background: var(--cremeweiss); color: var(--gruen); border-color: var(--gruen); }
+.btn-creme:hover { background: var(--salbei); color: var(--gruen-hover); border-color: var(--gruen-hover); }
 .btn-alternativ { background: transparent; color: var(--gruen); border-color: var(--gruen); }
 .btn-alternativ:hover { background: var(--cremeweiss); color: var(--gruen-hover); border-color: var(--gruen-hover); }
 .auf-dunkel .btn-primaer { background: var(--weiss); color: var(--gruen); }
