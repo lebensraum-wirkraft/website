@@ -526,6 +526,7 @@ nav.haupt .cta a.btn[aria-current="page"] { color: var(--paper); border-bottom-c
 /* Seitenkopf der Unterseiten */
 .seitenkopf { padding-block: clamp(2.5rem, 2rem + 4vw, 5rem) clamp(2rem, 1.5rem + 3vw, 3.5rem); }
 .seitenkopf h1 { max-width: 20ch; }
+.seitenkopf-voll h1 { max-width: none; }
 .seitenkopf .lead { max-width: 54ch; margin-top: var(--s2); }
 
 /* Brotkrumen */
