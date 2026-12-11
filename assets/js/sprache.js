@@ -304,7 +304,7 @@
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.sprache === modus)); });
     var aktiv = auswahl && auswahl.querySelector('.sprachauswahl-aktiv');
     if (aktiv) aktiv.textContent = modus === 'leicht' ? 'Leichte Sprache' : 'Standardsprache';
-    status.textContent = modus === 'leicht' ? 'Es gibt noch nicht alle Texte in Leichter Sprache. Eine Prüfgruppe hat die Texte bisher nicht geprüft.' : '';
+    status.textContent = modus === 'leicht' ? 'Eine Prüf-Gruppe hat die Texte in Leichter Sprache noch nicht geprüft.' : '';
     if (speichern) {
       try { localStorage.setItem('wirkraft-sprache', modus); } catch (error) { /* URL trägt Auswahl auch ohne Speicher weiter. */ }
       try {
