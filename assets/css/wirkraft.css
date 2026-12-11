@@ -508,13 +508,6 @@ nav.haupt .cta a.btn[aria-current="page"] { color: var(--paper); border-bottom-c
 }
 .fuss-unten ul { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: var(--t-xs); }
 
-/* Prototyp-Band */
-.band-prototyp {
-  background: var(--gruen-hover); color: var(--weiss); font-size: var(--t-xs); font-weight: 600;
-  text-align: center; padding: .55rem 1rem; line-height: 1.4;
-}
-.band-prototyp a { color: var(--weiss); }
-
 /* -- Hero --------------------------------------------------------------- */
 .hero { padding-block: clamp(3rem, 2rem + 6vw, 6.5rem) var(--block); position: relative; overflow: hidden; }
 .hero h1 { font-size: var(--t-4xl); font-weight: 500; max-width: 16ch; }
@@ -602,7 +595,7 @@ fieldset.wege legend { font-weight: 650; font-size: var(--t-s); padding: 0; marg
 
 /* -- 9 Druck ------------------------------------------------------------ */
 @media print {
-  .kopfzeile, .fusszeile, .band-prototyp, .btn-reihe, .skip { display: none; }
+  .kopfzeile, .fusszeile, .btn-reihe, .skip { display: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
   a::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; }
   section.block { padding-block: 1.5rem; }
@@ -909,15 +902,6 @@ section.block.mitmachen-einstieg {
 .team-grid { align-items: start; }
 .team-portraet { position: relative; aspect-ratio: 4 / 3; }
 .team-portraet img { position:absolute; width:var(--portrait-width,100%); height:auto; max-width:none; left:var(--portrait-left,0%); top:var(--portrait-top,0%); object-fit:initial; }
-.team-portraet:has(img[src$="maike.jpg"]) { --portrait-width:135%; --portrait-left:-35%; --portrait-top:-5%; }
-.team-portraet:has(img[src$="martina.png"]) { --portrait-width:62%; --portrait-left:18%; --portrait-top:10%; }
-.team-portraet:has(img[src$="jenny-02.jpg"]) { --portrait-width:115%; --portrait-left:-7%; --portrait-top:-28%; }
-.team-portraet:has(img[src$="lena.jpg"]) { --portrait-width:128%; --portrait-left:-14%; --portrait-top:7%; }
-.team-portraet:has(img[src$="johannes.jpg"]) { --portrait-width:61%; --portrait-left:19%; --portrait-top:-1%; }
-.team-portraet:has(img[src$="alex.jpg"]) { --portrait-width:89%; --portrait-left:5%; --portrait-top:-3%; }
-.team-portraet:has(img[src$="eva-maria.jpg"]) { --portrait-width:84%; --portrait-left:8%; --portrait-top:8%; }
-.team-portraet:has(img[src$="marco-g.jpg"]) { --portrait-width:82%; --portrait-left:9%; --portrait-top:5%; }
-.team-portraet:has(img[src$="annett.jpg"]) { --portrait-width:71%; --portrait-left:14%; --portrait-top:1%; }
 .team-details { margin-top:1rem; border-top:1px solid var(--hellgrau); }
 .team-details > summary { cursor:pointer; color:var(--gruen); font-weight:700; padding:1rem 0; min-height:44px; }
 .team-details > summary:hover { text-decoration:underline; }
@@ -930,20 +914,7 @@ section.block.mitmachen-einstieg {
 /* Weicher Bildhintergrund und ruhige Ränder; Originalporträts bleiben unverändert. */
 .team-portraet::before { content:""; position:absolute; inset:-20px; background-image:var(--portrait-image); background-size:cover; background-position:center; filter:blur(18px); opacity:.55; }
 .team-portraet img { mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent); }
-.team-portraet:has(img[src$="lena.jpg"]) { --portrait-width:100%; --portrait-left:0%; --portrait-top:5%; }
-.team-portraet:has(img[src$="cordula.jpg"]) { --portrait-width:54%; --portrait-left:23%; --portrait-top:8%; }
-.team-portraet:has(img[src$="marco-n.jpg"]) { --portrait-width:133%; --portrait-left:-17%; --portrait-top:0%; }
-.team-portraet:has(img[src$="annett.jpg"]) { --portrait-width:59%; --portrait-left:20.5%; --portrait-top:1%; }
 .team-portraet img { mask-image:radial-gradient(ellipse 60% 85% at 50% 45%,#000 65%,transparent 100%); }
-.team-portraet:has(img[src$="maike.jpg"]) { --portrait-width:105%; --portrait-left:-17%; --portrait-top:0%; }
-.team-portraet:has(img[src$="martina.png"]) { --portrait-width:47%; --portrait-left:26.5%; --portrait-top:7%; }
-.team-portraet:has(img[src$="jenny-02.jpg"]) { --portrait-width:87%; --portrait-left:6.5%; --portrait-top:-17%; }
-.team-portraet:has(img[src$="johannes.jpg"]) { --portrait-width:47%; --portrait-left:26.5%; --portrait-top:0%; }
-.team-portraet:has(img[src$="alex.jpg"]) { --portrait-width:70%; --portrait-left:15%; --portrait-top:0%; }
-.team-portraet:has(img[src$="eva-maria.jpg"]) { --portrait-width:65%; --portrait-left:17.5%; --portrait-top:6%; }
-.team-portraet:has(img[src$="marco-g.jpg"]) { --portrait-width:64%; --portrait-left:18%; --portrait-top:4%; }
-.team-portraet:has(img[src$="cordula.jpg"]) { --portrait-width:47%; --portrait-left:26.5%; --portrait-top:7%; }
-.team-portraet:has(img[src$="annett.jpg"]) { --portrait-width:47%; --portrait-left:26.5%; --portrait-top:2%; }
 
 /* Webporträts im fertigen Querformat */
 .team-portraet{aspect-ratio:4/3}.team-portraet::before,.team-portraet::after{display:none}.team-portraet img{position:static;width:100%;height:100%;max-width:100%;object-fit:contain;mask-image:none}
