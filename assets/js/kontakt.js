@@ -98,9 +98,7 @@
             },
           });
           document.querySelector('#kontakt-inaktiv').hidden = true;
-          document.querySelector('#form-status').hidden = true;
           felder.classList.remove('formular-inaktiv');
-          formular.querySelector('legend').textContent = 'Kontaktformular';
           felder.disabled = false;
         } catch {
           status('nichtVerfuegbar');
@@ -108,7 +106,7 @@
       });
       document.head.append(script);
     } catch {
-      // The existing inactive notice remains visible.
+      // The email contact remains available.
     }
   }
 
