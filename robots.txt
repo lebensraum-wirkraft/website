@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: /
-# Nur Prototyp, vor Veröffentlichung ändern.
+Allow: /
+
+Sitemap: https://lebensraum-wirkraft.de/sitemap.xml

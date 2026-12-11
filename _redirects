@@ -1,0 +1,7 @@
+# Interne Arbeitsdateien des Repositorys nicht als Seite ausliefern.
+/README.md / 301
+/AGENTS.md / 301
+/FARBSCHEMA.md / 301
+/.gitattributes / 301
+/.gitignore / 301
+/.github/* / 301

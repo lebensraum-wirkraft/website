@@ -1,2 +1,13 @@
-/*
+# Vorschau-Adressen (*.pages.dev) nie in Suchmaschinen.
+https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Interne Arbeitsdateien nicht indexieren (werden zusätzlich per _redirects umgeleitet).
+/*.md
+  X-Robots-Tag: noindex
+
+/assets/dokumente/*
+  X-Robots-Tag: noindex
