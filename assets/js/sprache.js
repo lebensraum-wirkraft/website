@@ -104,7 +104,7 @@
     'Unsere Entscheidungen treffen wir bereits im Konsent. Das bedeutet, dass eine Entscheidung getroffen werden kann, wenn niemand einen schwerwiegenden, begründeten Einwand hat. So beziehen wir unterschiedliche Perspektiven ein und finden gemeinsam tragfähige Lösungen, ohne dass alle dieselbe Meinung haben müssen. Nach dem Grundprinzip: “Gut genug für jetzt, sicher genug, es auszuprobieren!”': 'Wir entscheiden auf eine besondere Art.<br>Das schwere Wort dafür ist: Konsent.<br>Das heißt:<br>Eine Entscheidung gilt, wenn niemand einen wichtigen Grund dagegen hat.<br>Der Grund muss gut erklärt sein.<br>So hören wir alle Meinungen.<br>Und wir finden zusammen gute Lösungen.<br>Dabei müssen <strong>nicht</strong> alle die gleiche Meinung haben.<br>Unser Leit-Satz ist:<br>„Gut genug für jetzt. Sicher genug, um es auszuprobieren.“',
     'Unterschiedlichkeit verstehen wir als Stärke. Wir möchten eine Gemeinschaftskultur entwickeln, in der Menschen mit ihren Erfahrungen, Bedürfnissen und Fähigkeiten ihren Platz finden und Verantwortung übernehmen können.': 'Alle Menschen sind verschieden.<br>Das ist für uns eine Stärke.<br>In unserer Gemeinschaft soll jeder Mensch einen Platz haben.<br>Mit allem, was er erlebt hat.<br>Mit allem, was er braucht.<br>Und mit allem, was er kann.<br>Jeder Mensch soll Verantwortung übernehmen können.',
     'Woran wir gerade arbeiten': 'Was machen wir gerade?',
-    'Aktuell haben wir ein historisches Gelände zwischen Berlin und Cottbus im Blick und prüfen, ob sich unsere Vision dort verwirklichen lässt. Ein wichtiger nächster Schritt ist ein unabhängiges Baugutachten, das uns Aufschluss über den baulichen Zustand und den möglichen Sanierungsbedarf geben soll. Dafür suchen wir Menschen, die uns mit einer Spende unterstützen möchten.': 'Wir haben einen Ort gefunden.<br>Der Ort ist zwischen Berlin und Cottbus.<br>Der Ort ist sehr alt.<br>Wir prüfen: Passt der Ort zu unseren Ideen?<br>Als Nächstes soll eine Fach-Person die Gebäude genau ansehen.<br>Die Fach-Person arbeitet unabhängig von uns.<br>Sie schreibt auf: In welchem Zustand sind die Gebäude?<br>Und was muss man reparieren?<br>Das schwere Wort dafür ist: Bau-Gutachten.<br>Für das Bau-Gutachten brauchen wir Geld.<br>Möchtest du uns mit einer Spende helfen?',
+    'Aktuell haben wir ein historisches Gelände zwischen Berlin und Cottbus im Blick und prüfen, ob sich unsere Vision dort verwirklichen lässt. Ein wichtiger nächster Schritt ist ein unabhängiges Baugutachten, das uns Aufschluss über den baulichen Zustand und den möglichen Sanierungsbedarf geben soll. Dafür suchen wir Menschen, die uns mit einer Spende unterstützen möchten.': 'Wir prüfen gerade einen möglichen Ort zwischen Berlin und Cottbus.<br>Der Ort ist sehr alt.<br>Wir prüfen: Passt der Ort zu unseren Ideen?<br>Als Nächstes soll eine Fach-Person die Gebäude genau ansehen.<br>Die Fach-Person arbeitet unabhängig von uns.<br>Sie schreibt auf: In welchem Zustand sind die Gebäude?<br>Und was muss man reparieren?<br>Das schwere Wort dafür ist: Bau-Gutachten.<br>Für das Bau-Gutachten brauchen wir Geld.<br>Möchtest du uns mit einer Spende helfen?',
     'Weitere Informationen dazu hier.': '<a href="unterstuetzen.html#finanziell-unterstuetzen">Hier steht mehr zum Spenden.</a>',
     'Parallel entwickeln wir unser gemeinschaftliches Konzept weiter, beschäftigen uns mit Finanzierungsmöglichkeiten und bereiten die Gründung einer Wohngenossenschaft vor.': 'Wir planen auch weiter, wie wir zusammen leben wollen.<br>Wir überlegen, wie wir das Projekt bezahlen können.<br>Und wir wollen eine Genossenschaft für das Wohnen gründen.<br>In einer Genossenschaft gehört allen Mitgliedern zusammen etwas.<br>Zum Beispiel die Häuser.<br>Das bereiten wir gerade vor.',
     'Ein Projekt, das mit uns wächst': 'Unser Projekt wächst mit uns',
@@ -245,7 +245,6 @@
     'Es gibt einen Verein. Der Ort ist noch nicht fertig. Die Gruppe sucht und prüft Möglichkeiten.': 'Es gibt einen Verein.<br>Der Ort ist noch <strong>nicht</strong> fertig.<br>Wir suchen und prüfen Möglichkeiten.',
     'Man kann Geld spenden. Man kann mitarbeiten. Man kann Ideen und Wissen einbringen.': 'Du kannst Geld spenden.<br>Du kannst mitarbeiten.<br>Du kannst Ideen und Wissen einbringen.',
     'Unterstützen': '<a href="unterstuetzen.html" class="btn btn-primaer">Helfen</a>',
-    'Dieser Text ist noch nicht von einer Prüfgruppe für Leichte Sprache geprüft.': 'Eine Prüf-Gruppe für Leichte Sprache hat diesen Text noch <strong>nicht</strong> geprüft.',
     // impressum.html
     'Rechtliches': 'Angaben nach dem Gesetz',
     'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)': 'Wer betreibt diese Internet-Seite?',
@@ -288,7 +287,6 @@
     }
   }
   var auswahl = document.querySelector('.sprachauswahl');
-  var status = document.querySelector('.sprachstatus');
   var buttons = document.querySelectorAll('[data-sprache]');
   var datenschutzFassungen = document.querySelectorAll('[data-datenschutz-sprache]');
   var modus = 'original';
@@ -304,7 +302,6 @@
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.sprache === modus)); });
     var aktiv = auswahl && auswahl.querySelector('.sprachauswahl-aktiv');
     if (aktiv) aktiv.textContent = modus === 'leicht' ? 'Leichte Sprache' : 'Standardsprache';
-    status.textContent = modus === 'leicht' ? 'Eine Prüf-Gruppe hat die Texte in Leichter Sprache noch nicht geprüft.' : '';
     if (speichern) {
       try { localStorage.setItem('wirkraft-sprache', modus); } catch (error) { /* URL trägt Auswahl auch ohne Speicher weiter. */ }
       try {
