@@ -65,7 +65,7 @@ Eine Änderung ist erst fertig, wenn sie dokumentiert ist:
 - Linktexte sagen, wohin sie führen.
 - Nichts hinzuerfinden. Namen, Adressen, Registerangaben und Bankdaten unverändert lassen.
 
-**Prüfung:** Die Texte sind **nicht** von einer Prüfgruppe geprüft. Darauf weist der Sprach-Hinweis hin. Das Logo für Leichte Sprache erst nach einer Prüfung verwenden.
+**Prüfung:** Die Texte sind **nicht** von einer Prüfgruppe geprüft. Das Logo für Leichte Sprache erst nach einer Prüfung verwenden.
 
 ## 6. Vor dem Pull Request prüfen
 
