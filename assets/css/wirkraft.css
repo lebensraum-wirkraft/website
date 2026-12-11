@@ -885,6 +885,16 @@ html { scroll-padding-top: calc(var(--kopfhoehe, 10rem) + .5rem); scroll-padding
 /* Gezielte Layoutkorrekturen nach Alex, 24.11.2026. */
 .seitenkopf-kompakt { padding-bottom: var(--s2); }
 .einstieg-kompakt { padding-top: var(--s2); }
+section.block.mitmachen-einstieg {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--cremeweiss);
+  color: var(--gruen);
+}
+.mitmachen-vision img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-s);
+}
 .kachel .kachel-status { margin-top: var(--s2); }
 .spenden-layout { display: grid; gap: var(--s4); align-items: start; }
 .spenden-layout > * { min-width: 0; }
